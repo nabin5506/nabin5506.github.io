@@ -98,9 +98,25 @@ const allowedOrigins = () => {
   return [...new Set([...DEFAULT_ORIGINS, ...extra])];
 };
 
-const isAllowedOrigin = (origin) => {
+/* A request coming from the very host that served this function is always
+   legitimate: that is the Vercel deployment serving index.html and /api/chat
+   from the same domain. Browsers still send an Origin header on same-origin
+   POSTs, so this has to be checked explicitly or the site blocks itself. */
+const isSameOrigin = (req, origin) => {
+  try {
+    const host = (req.headers.get('x-forwarded-host') || req.headers.get('host') || '')
+      .split(',')[0]
+      .trim();
+    return Boolean(host) && new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+};
+
+const isAllowedOrigin = (req, origin) => {
   if (!origin) return true; // non-browser clients (curl, health checks)
   if (allowedOrigins().includes(origin)) return true;
+  if (isSameOrigin(req, origin)) return true;
   try {
     const u = new URL(origin);
     return /^(localhost|127\.0\.0\.1)$/.test(u.hostname);
@@ -191,7 +207,8 @@ export default async function handler(req) {
   const origin = req.headers.get('origin') || '';
   const corsHeaders = cors(origin);
 
-  if (!isAllowedOrigin(origin)) {
+  if (!isAllowedOrigin(req, origin)) {
+    console.error('Blocked origin:', origin || '(none)', '| host:', req.headers.get('host') || '(none)');
     return json({ error: 'Origin not allowed.' }, 403, origin);
   }
 

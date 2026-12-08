@@ -1485,6 +1485,15 @@ Diagnose in this order. It goes from "cheapest to check" to "most involved".
 2. Does that JSON say `"configured": true`? If `false`, `GEMINI_API_KEY` is missing from Vercel's environment variables.
 3. Check the browser console for a CORS error. If so, the origin isn't in `DEFAULT_ORIGINS` — add it to `ALLOWED_ORIGINS` on Vercel.
 
+**Symptom: "Origin not allowed."**
+
+The browser sent an `Origin` header the proxy doesn't recognise. Two common causes:
+
+1. **You're viewing the Vercel deployment directly** (`https://your-project.vercel.app`). Fixed in the current code — a request from the host that served the function is always trusted. If you still see this, you're on an older deployment: redeploy.
+2. **You're on a custom domain** that isn't in the allowlist. Add it to `ALLOWED_ORIGINS` in Vercel (comma-separated), then redeploy.
+
+To diagnose, check the function logs — the proxy now prints the blocked origin and the host it expected.
+
 **Symptom: "The assistant is unavailable right now"**
 
 The key is valid but Gemini rejected the call. Check the Vercel function logs — the real error is in `console.error`. Most common causes: invalid key, quota exhausted, or the model name no longer exists.
