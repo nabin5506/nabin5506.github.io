@@ -3,7 +3,8 @@
 Personal portfolio of **Nabin Sikdar**, a 1st-semester BCA (Data Science & Computer Science)
 student at Inspiria Knowledge Campus.
 
-**Live site:** https://nabin5506.github.io/
+- **Site:** https://nabin5506.github.io/
+- **Repo:** https://github.com/nabin5506/nabin5506.github.io
 
 ## What's inside
 
@@ -30,12 +31,22 @@ cp .env.example .env.local   # add your GEMINI_API_KEY
 npm run dev                  # http://localhost:8787
 ```
 
-### Deploy
+### Go live (two parts)
 
-1. Import this repository into Vercel.
-2. Add `GEMINI_API_KEY` and `GEMINI_MODEL=gemini-3.1-flash-lite-preview`.
-3. Copy the Vercel URL into `CHAT_ENDPOINT` inside `index.html`.
-4. Push to `main` — GitHub Pages serves `index.html` at the root.
+**1. Host the page on GitHub Pages**
+
+Settings → Pages → *Deploy from a branch* → Branch `main`, folder `/ (root)` → **Save**.
+
+**2. Deploy the API on Vercel**
+
+1. Import this repository into Vercel — no build settings needed, `api/chat.js` is
+   picked up automatically as an Edge Function.
+2. Add environment variables:
+   - `GEMINI_API_KEY` = your key from https://aistudio.google.com/apikey
+   - `GEMINI_MODEL` = `gemini-3.1-flash-lite-preview`
+3. Deploy, then open `index.html`, find `CHAT_ENDPOINT`, and replace
+   `https://YOUR-PROJECT.vercel.app/api/chat` with your real Vercel URL.
+4. Commit and push — GitHub Pages republishes in about a minute.
 
 Full instructions: **[DEPLOY.md](DEPLOY.md)**
 
@@ -49,9 +60,9 @@ Full instructions: **[DEPLOY.md](DEPLOY.md)**
 ## Structure
 
 ```
-index.html            Portfolio + chat UI
-api/chat.js           Vercel Edge Function (Gemini proxy)
+index.html              Portfolio + chat UI
+api/chat.js             Vercel Edge Function (Gemini proxy)
 scripts/dev-server.mjs  Local dev server
-DEPLOY.md             Deployment guide
-.env.example          Environment template
+DEPLOY.md               Deployment guide
+.env.example            Environment template
 ```
