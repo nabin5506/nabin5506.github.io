@@ -13,6 +13,11 @@ student at Inspiria Knowledge Campus.
 - A serverless proxy (`api/chat.js`) that keeps the API key private and enforces guardrails
 - No frameworks, no build step for the site
 
+> **New to this project, or need to explain it in a viva?**
+> Read **[GUIDE.md](GUIDE.md)** — a plain-English, end-to-end explanation of how
+> every part works, what each technical term means, the full system prompt with
+> the reasoning behind every rule, and 50+ practice questions with answers.
+
 ## The chatbot
 
 The browser never sees the Gemini API key. Requests go through the Vercel Edge Function:
@@ -63,6 +68,7 @@ Full instructions: **[DEPLOY.md](DEPLOY.md)**
 index.html              Portfolio + chat UI
 api/chat.js             Vercel Edge Function (Gemini proxy)
 scripts/dev-server.mjs  Local dev server
+GUIDE.md                Complete plain-English explainer + viva Q&A
 DEPLOY.md               Deployment guide
 .env.example            Environment template
 ```
